@@ -1,0 +1,19 @@
+<!-- Section Header for Trainers -->
+<h2>Trainers</h2>
+
+<!--
+  Main list of trainers.
+  Uses the async pipe to subscribe to the trainers$ Observable.
+  Displays a loading message while waiting for the data to arrive.
+-->
+<ul *ngIf="trainers$ | async as trainers; else loading">
+  <!-- Iterates over each trainer object in the trainers array -->
+  <li *ngFor="let trainer of trainers">
+    {{ trainer.firstName }} {{ trainer.lastName }} – {{ trainer.phoneNumber }}
+  </li>
+</ul>
+
+<!-- Loading template shown while trainers are being fetched -->
+<ng-template #loading>
+  <p>Loading trainers...</p>
+</ng-template>

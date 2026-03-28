@@ -1,0 +1,24 @@
+<!-- Section Header for Progress Entries -->
+<h2>Progress Entries</h2>
+
+<!--
+  Main list of progress entries.
+  Uses the async pipe to subscribe to the entries$ Observable.
+  Displays a loading message while waiting for the data to arrive.
+-->
+<ul *ngIf="entries$ | async as entries; else loading">
+  <!-- Iterates over each entry object in the entries array -->
+  <li *ngFor="let entry of entries">
+    User {{ entry.userId }} –
+    Exercise {{ entry.exerciseId }} –
+    {{ entry.repetitions }} reps –
+    {{ entry.weight }} kg
+    ({{ entry.date }})
+  </li>
+</ul>
+
+<!-- Loading template shown while progress entries are being fetched -->
+<ng-template #loading>
+  <p>Loading progress entries...</p>
+</ng-template>
+

@@ -1,0 +1,55 @@
+<!-- Section Header for User Details -->
+<h2>User Details</h2>
+
+<!--
+  User information section.
+  Uses the async pipe to subscribe to the user$ Observable.
+  Displays a loading message while waiting for the data to arrive.
+-->
+<div *ngIf="user$ | async as user; else loading">
+  <p><strong>Name:</strong> {{ user.firstName }} {{ user.lastName }}</p>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Membership:</strong> Membership-Placeholder</p>
+</div>
+
+<!-- Progress entries section -->
+<h3>Progress Entries</h3>
+<!--
+  List of progress entries.
+  Uses the async pipe and displays a loading template if the data is not yet available.
+-->
+<ul *ngIf="progressEntries$ | async as entries; else loadingEntries">
+  <!-- Iterates over each entry and displays exercise details -->
+  <li *ngFor="let entry of entries">
+    Exercise {{ entry.exerciseId }} – {{ entry.repetitions }} reps – {{ entry.weight }} kg
+    ({{ entry.date }})
+  </li>
+</ul>
+
+<!-- Loading template for progress entries -->
+<ng-template #loadingEntries>
+  <p>Loading progress entries...</p>
+</ng-template>
+
+<!-- Training plans section -->
+<h3>Training Plans</h3>
+<!--
+  List of training plans.
+  Uses the async pipe and displays a loading template if the data is not yet available.
+-->
+<ul *ngIf="trainingPlans$ | async as plans; else loadingPlans">
+  <!-- Iterates over each plan and displays title and description -->
+  <li *ngFor="let plan of plans">
+    {{ plan.title }} – {{ plan.description }}
+  </li>
+</ul>
+
+<!-- Loading template for training plans -->
+<ng-template #loadingPlans>
+  <p>Loading training plans...</p>
+</ng-template>
+
+<!-- General loading template for the user object -->
+<ng-template #loading>
+  <p>Loading user...</p>
+</ng-template>

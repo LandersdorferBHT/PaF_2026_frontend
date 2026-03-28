@@ -1,0 +1,21 @@
+<!--<h2>Exercises</h2>-->
+
+<!-- Section Header for Exercises -->
+<h2>Exercises</h2>
+
+<!--
+  Main list of exercises.
+  Uses the async pipe to subscribe to the exercises$ Observable.
+  Displays a loading message while waiting for the data to arrive.
+-->
+<ul *ngIf="exercises$ | async as exercises; else loading">
+  <!-- Iterates over each exercise object in the exercises array -->
+  <li *ngFor="let ex of exercises">
+    {{ ex.name }} – {{ ex.muscleGroup }}
+  </li>
+</ul>
+
+<!-- Loading template shown while exercises are being fetched -->
+<ng-template #loading>
+  <p>Loading exercises...</p>
+</ng-template>

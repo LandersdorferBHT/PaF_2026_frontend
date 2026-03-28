@@ -1,0 +1,22 @@
+<!-- Section Header for Users -->
+<h2>Users</h2>
+
+<!--
+  Main list of users.
+  Uses the async pipe to subscribe to the users$ Observable.
+  Displays a loading message while waiting for the data to arrive.
+-->
+<ul *ngIf="users$ | async as users; else loading">
+  <!-- Iterates over each user object and provides a link to their detail view -->
+  <li *ngFor="let user of users">
+    <a [routerLink]="['/users', user.userId]">
+      UserID: {{ user.userId }} {{ user.firstName }} {{ user.lastName }}
+    </a>
+  </li>
+</ul>
+
+<!-- Loading template shown while users are being fetched -->
+<ng-template #loading>
+  <p>Loading users...</p>
+</ng-template>
+

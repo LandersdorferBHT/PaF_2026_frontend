@@ -1,0 +1,21 @@
+<!-- Section Header for Memberships -->
+<h2>Memberships</h2>
+
+<!--
+  Main list of memberships.
+  Uses the async pipe to subscribe to the memberships$ Observable.
+  Displays a loading message while waiting for the data to arrive.
+-->
+<ul *ngIf="memberships$ | async as memberships; else loading">
+  <!-- Iterates over each membership object in the memberships array -->
+  <li *ngFor="let membership of memberships">
+    <strong>{{ membership.type }}</strong><br>
+    Price: {{ membership.price }} €<br>
+    Status: {{ membership.status }}
+  </li>
+</ul>
+
+<!-- Loading template shown while memberships are being fetched -->
+<ng-template #loading>
+  <p>Loading memberships...</p>
+</ng-template>

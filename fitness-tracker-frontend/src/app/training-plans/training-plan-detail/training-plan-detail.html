@@ -1,0 +1,42 @@
+<!-- Section Header for Training Plan Details -->
+<h2>Training Plan Details</h2>
+
+<!--
+  Main details for the training plan.
+  Uses the async pipe to subscribe to the plan$ Observable.
+  Displays a loading message while waiting for the data to arrive.
+-->
+<div *ngIf="plan$ | async as plan; else loading">
+  <p><strong>Name:</strong> {{ plan.title }}</p>
+  <p><strong>Description:</strong> {{ plan.description }}</p>
+</div>
+
+<!-- Section Header for associated exercises -->
+<h3>Exercises</h3>
+
+<!--
+  List of exercises for the training plan.
+  Uses the async pipe to subscribe to the exercises$ Observable.
+  Displays a loading message while waiting for the data to arrive.
+-->
+<ul *ngIf="exercises$ | async as exercises; else loadingExercises">
+  <!-- Iterates over each exercise object in the exercises array -->
+  <li *ngFor="let exercise of exercises">
+    {{ exercise.name }} ({{ exercise.muscleGroup }}) –
+    {{ exercise.sets }} x {{ exercise.repetitions }}
+  </li>
+  <!-- Message shown if there are no exercises associated with the plan -->
+  <li *ngIf="exercises.length === 0">
+    No exercises assigned yet
+  </li>
+</ul>
+
+<!-- Loading template shown while plan details are being fetched -->
+<ng-template #loading>
+  <p>Loading training plan...</p>
+</ng-template>
+
+<!-- Loading template shown while exercises are being fetched -->
+<ng-template #loadingExercises>
+  <p>Loading exercises...</p>
+</ng-template>

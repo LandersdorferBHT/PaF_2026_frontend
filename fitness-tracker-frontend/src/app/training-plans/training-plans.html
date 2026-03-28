@@ -1,0 +1,21 @@
+<!-- Section Header for Training Plans -->
+<h2>Training Plans</h2>
+
+<!--
+  Main list of training plans.
+  Uses the async pipe to subscribe to the plans$ Observable.
+  Displays a loading message while waiting for the data to arrive.
+-->
+<ul *ngIf="plans$ | async as plans; else loading">
+  <!-- Iterates over each plan object in the plans array -->
+  <li *ngFor="let plan of plans">
+    <a [routerLink]="['/training-plans', plan.planId]">
+      {{ plan.title | json }}
+    </a>
+  </li>
+</ul>
+
+<!-- Loading template shown while training plans are being fetched -->
+<ng-template #loading>
+  <p>Loading training plans...</p>
+</ng-template>
